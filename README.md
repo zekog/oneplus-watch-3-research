@@ -1,4 +1,4 @@
-# OnePlus Watch 3 (OPWWE251) Firmware Analysis & DTS Dump
+# OnePlus Watch 3 (OPWWE251) Research
 
 [![Firmware Build](https://img.shields.io/badge/Build-OPWWE251__11__A.127-blue.svg)](https://github.com)
 [![Platform](<https://img.shields.io/badge/SoC-Qualcomm_Snapdragon_W5+_Gen_1_(Monaco)-green.svg>)](https://www.qualcomm.com)
@@ -6,7 +6,7 @@
 [![Android](<https://img.shields.io/badge/OS-Wear_OS_(Android_14_GKI)-brightgreen.svg>)](https://source.android.com)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/F4YK2YhFMc)
 
-A comprehensive reverse-engineering, firmware extraction, and device-tree decompilation repository for the **OnePlus Watch 3 (OPWWE251)** smartwatch.
+A reverse-engineering, firmware-analysis, and hardware/software research repository for the **OnePlus Watch 3 (OPWWE251)** smartwatch — covering the A.127 full OTA corpus, partial A.165 evidence and live telemetry, DTS and kernel modules, BES2610 RTOS/IPC, stock recovery and UI behavior, custom recovery tooling, and EDL/AVB/bootloader constraints.
 
 ---
 
