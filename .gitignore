@@ -53,7 +53,21 @@ __pycache__/
 !extracted_images/vendor_dlkm_extracted/
 !extracted_images/vendor_dlkm_extracted/**
 
-# Agent execution logs
+# Agent execution logs & local session artifacts
 agent_log.txt
 blockers.txt
 firmware-update/rea/
+AGENTS.md
+edl_config.json
+log.txt
+/logs/
+/session-*.md
+
+# Generated app decompilation trees (kept locally under extracted_images/decompiled_apps/)
+extracted_images/decompiled_apps/
+
+# Custom recovery build outputs (source is tracked)
+tools/opwwe251/recovery-menu/src/sn0wmenu9
+tools/opwwe251/recovery-menu/src/sn0wmenu9.stripped
+tools/opwwe251/recovery-menu/src/preview9
+tools/opwwe251/recovery-menu/src/*.img
