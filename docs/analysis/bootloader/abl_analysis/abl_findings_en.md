@@ -191,4 +191,4 @@ Consequences reported and confirmed on an unlocked A.165 unit by community testi
 - No `fetch` → images cannot be read back over fastboot.
 - `fastbootd` exposes no `max-fetch-size`.
 
-Therefore a custom `init_boot` or GKI kernel must be **flashed**, not test-booted. See [`../community_findings_nov2026.md`](../../reference/community_findings_nov2026.md) §3.
+Therefore a custom `init_boot` or GKI kernel must be **flashed**, not test-booted. See [`community_findings.md`](../../reference/community_findings.md) §3.

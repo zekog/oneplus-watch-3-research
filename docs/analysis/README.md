@@ -19,20 +19,19 @@ This directory contains the detailed research record. Use
   `KEY_VOLUMEUP`, and `KEY_POWER`, while the hardware exposes `KEY_VOLUMEDOWN`
   (crown click) and `KEY_POWER` (bottom button). Stock recovery USB also does
   not enumerate. See [stock_recovery_ui_analysis.md](recovery/stock_recovery_ui_analysis.md).
-- The custom recovery source/tooling exists under
-  [`../../tools/opwwe251/recovery-menu/`](../../tools/opwwe251/recovery-menu/)
-  and has **not** been flashed. Locked-bootloader acceptance and recovery
-  `adbd` auth remain unverified.
+- Custom recovery development is maintained separately in the
+  [OPWRP](https://github.com/OpWatch-Os/OPWRP) project; this repository keeps
+  only the stock recovery/UI research.
 
 ## Topic Directories
 
-| Directory                  | Start here                                                                                                                                                                                                      |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [recovery/](recovery/)     | [stock_recovery_ui_analysis.md](recovery/stock_recovery_ui_analysis.md), [live_telemetry_a165.md](recovery/live_telemetry_a165.md), [custom_recovery_port_plan_en.md](recovery/custom_recovery_port_plan_en.md) |
-| [edl/](edl/)               | [edl_sw5100_constraints.md](edl/edl_sw5100_constraints.md), [edl_recovery_feasibility_en.md](edl/edl_recovery_feasibility_en.md), [edl_readonly_session_2026-12-09.md](edl/edl_readonly_session_2026-12-09.md)  |
-| [bootloader/](bootloader/) | [xbl_findings.md](bootloader/xbl_analysis/xbl_findings.md), [abl_findings_en.md](bootloader/abl_analysis/abl_findings_en.md), [fastboot_analysis.md](bootloader/fastboot_analysis.md)                           |
-| [security/](security/)     | [cve_2026_25302_analysis_en.md](security/cve_2026_25302_analysis_en.md), [secure_boot_efuse_analysis.md](security/secure_boot_efuse_analysis.md)                                                                |
-| [hardware/](hardware/)     | [hardware_architecture.md](hardware/hardware_architecture.md), [dts_hardware_map.md](hardware/dts_hardware_map.md)                                                                                              |
-| [subsystems/](subsystems/) | IPC protocol, RTOS/MCU, health features, haptics, engineer mode/HAL                                                                                                                                             |
-| [reference/](reference/)   | [firmware_versions.md](reference/firmware_versions.md), [community_findings_nov2026.md](reference/community_findings_nov2026.md), [rtos_analysis.md](reference/rtos_analysis.md)                                |
-| [artifacts/](artifacts/)   | Decompiled C, strings, UEFI extraction, tables, generated reports                                                                                                                                               |
+| Directory                  | Start here                                                                                                                                                                                                     |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [recovery/](recovery/)     | [stock_recovery_ui_analysis.md](recovery/stock_recovery_ui_analysis.md), [live_telemetry_a165.md](recovery/live_telemetry_a165.md)                                                                             |
+| [edl/](edl/)               | [edl_sw5100_constraints.md](edl/edl_sw5100_constraints.md), [edl_recovery_feasibility_en.md](edl/edl_recovery_feasibility_en.md), [edl_readonly_session_2026-12-09.md](edl/edl_readonly_session_2026-12-09.md) |
+| [bootloader/](bootloader/) | [xbl_findings.md](bootloader/xbl_analysis/xbl_findings.md), [abl_findings_en.md](bootloader/abl_analysis/abl_findings_en.md), [fastboot_analysis.md](bootloader/fastboot_analysis.md)                          |
+| [security/](security/)     | [cve_2026_25302_analysis_en.md](security/cve_2026_25302_analysis_en.md), [secure_boot_efuse_analysis.md](security/secure_boot_efuse_analysis.md)                                                               |
+| [hardware/](hardware/)     | [hardware_architecture.md](hardware/hardware_architecture.md), [dts_hardware_map.md](hardware/dts_hardware_map.md)                                                                                             |
+| [subsystems/](subsystems/) | IPC protocol, RTOS/MCU, health features, haptics, engineer mode/HAL                                                                                                                                            |
+| [reference/](reference/)   | [firmware_versions.md](reference/firmware_versions.md), [community_findings.md](reference/community_findings.md), [rtos_analysis.md](reference/rtos_analysis.md)                                               |
+| [artifacts/](artifacts/)   | Decompiled C, strings, UEFI extraction, tables, generated reports                                                                                                                                              |

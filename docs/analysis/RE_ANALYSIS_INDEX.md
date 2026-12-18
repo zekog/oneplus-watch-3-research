@@ -150,8 +150,7 @@ This reverse engineering documentation is structured by subsystem to aid develop
 
 - `recovery/stock_recovery_ui_analysis.md`: Stock `recovery.img` layout, ramdisk binaries and menu strings, USB bringup (`init.recovery.qcom.rc` configfs without auto USB/ADB), dump discrepancy between local EDL backup and service-package recovery images, and disassembly of `RecoveryUI::CheckKey` explaining why "No command" is physically unreachable.
 - `recovery/live_telemetry_a165.md`: Read-only telemetry from a locked, unrooted A.165 device: build/lock properties, A.127 vs A.165 kernel mismatch, input device table, verified bottom-button/crown-click mapping and crown `REL_WHEEL` stream measurements, display mode/DPI/round safe area, and open unknowns.
-- `recovery/custom_recovery_port_plan_en.md` (`recovery/custom_recovery_port_plan.md`): Updated port plan reflecting confirmed display/input findings, stock recovery UI limits, dump discrepancy, and locked-bootloader/adbd open questions.
-- `tools/opwwe251/recovery-menu/` (repo root): `sn0wmenu9` source, profile, packer/verifier, simulation tests, and flashing helpers. Not yet flashed on hardware.
+- Custom recovery development is maintained separately in the [OPWRP](https://github.com/OpWatch-Os/OPWRP) project; this repository keeps stock recovery/UI research only.
 
 ### EDL / VIP session records
 
@@ -159,7 +158,7 @@ This reverse engineering documentation is structured by subsystem to aid develop
 - `edl/edl_readonly_session_2026-12-09.md`: English record of the live A.165 EDL probe, Firehose/configure failure, service ZIP inventory, device recovery, and unresolved VIP/CVE questions. The probe did not read GPT or write storage.
 - The post-probe protocol audit confirms that PR #829's run omitted `--vip-sign`; its client-side `VIP: authentication completed` message did not represent target authorization. No local `Sign.bin`, `.verify`, A.119 table, or A.131 table was found, so the next hardware test requires a captured compatible sign blob or vendor-session trace.
 - English translations use the `_en.md` suffix and retain their original-language source alongside them. Existing reports already written in English do not have duplicate copies.
-- Translated reports: `bootloader/abl_analysis/abl_findings_en.md`, `hardware/hardware_gpio/devcfg_findings_en.md`, `bootloader/xbl_analysis/fedl_findings_en.md`, `recovery/custom_recovery_port_plan_en.md`, `edl/edl_recovery_feasibility_en.md`, `edl/edl_loader_crypto_analysis_en.md`, `edl/edl_bypass_audit_en.md`, `edl/edl_how_to_capture_blobs_en.md`, `edl/edl_vip_packets_correction_en.md`, `edl/edl_vip_external_post_verification_en.md`, and `security/cve_2026_25302_analysis_en.md`.
+- Translated reports: `bootloader/abl_analysis/abl_findings_en.md`, `hardware/hardware_gpio/devcfg_findings_en.md`, `bootloader/xbl_analysis/fedl_findings_en.md`, `edl/edl_recovery_feasibility_en.md`, `edl/edl_loader_crypto_analysis_en.md`, `edl/edl_bypass_audit_en.md`, `edl/edl_how_to_capture_blobs_en.md`, `edl/edl_vip_packets_correction_en.md`, `edl/edl_vip_external_post_verification_en.md`, and `security/cve_2026_25302_analysis_en.md`.
 - The older EDL/VIP reports contain claims later corrected or left unresolved. Their translations preserve the report history and mark those claims as historical; consult the dated read-only session record for observed device behavior.
 
 ### `bootloader/xbl_analysis/`
@@ -217,7 +216,7 @@ This reverse engineering documentation is structured by subsystem to aid develop
 - `edl/edl_sahara_image_id_and_vip_audit.md`: Resolves the observed Sahara image-ID question (Watch 3 requests ID 13, matching the service manifest) and separates package XML/profile metadata from the unresolved OPPO VIP command/signature sequence.
 - `edl/opwwe251_service_zip_vip_analysis.md`: Inventory of `OWWE251_extracted_SERVICE.zip`; records its 24965/24966 digest and chained-table variants, distinguishes them from the two runtime VIP blobs, and documents why the package is not verified as A.165.
 - `edl/edl_vip_external_post_verification.md`: Byte-level verification of the external EDL/VIP teardown post against the local OFP. Confirms the 4495-digest structure, 17x8192 chained chunks, PK_HASH anchoring; refutes the claim that packet 8 is `sha256(oppo24965.bin)`.
-- `reference/community_findings_nov2026.md`: Field notes from an unlocked **A.165 / 5.15.185** Watch 3 (unlock + first-boot reset, no `boot`/`fetch`, `init_boot` 8 MB single-slot v4, 32-bit userspace → KernelSU unusable / Magisk ok, the circulated `init_boot.img` is the Watch 2 image, OHealth-free microG pairing, custom 5.15.185 kernel status). Includes a **verified-vs-reported** table; the 6 746-symbol export count and the RFCOMM UUID `5e8945b0-…` (`ro.cw.bt.proxy_service`) were confirmed locally.
+- `reference/community_findings.md`: Verified vs community-reported field notes from owners/testers: A.165 unlock and first-boot reset, no `boot`/`fetch`, `init_boot` 8 MB single-slot v4, 32-bit userspace → KernelSU unusable / Magisk expected, warning that the circulated `init_boot.img` is the Watch 2 image, OHealth-free microG pairing, custom 5.15.185 kernel status, EDL-read question, and `anto426` low-battery MCU fallback report. Includes a status matrix; the 6,746-symbol export count and RFCOMM UUID `5e8945b0-…` (`ro.cw.bt.proxy_service`) were confirmed locally.
 
 ### Vulnerability Reports
 

@@ -80,10 +80,9 @@ longer than the ~126 ms controlled run.
 
 **UI implication:** Treating each `REL_WHEEL` event as one step causes massive
 overshoot. Drivers and menus need signed `int32_t` delta accumulation with a
-step threshold plus recoil/idle damping. The current `sn0wmenu9` source handles
-key devices and does not yet consume `EV_REL` crown events; see
-[`custom_recovery_port_plan_en.md`](custom_recovery_port_plan_en.md) and
-[`../../../tools/opwwe251/recovery-menu/`](../../../tools/opwwe251/recovery-menu).
+step threshold plus recoil/idle damping. Custom recovery development is
+maintained separately in the [OPWRP](https://github.com/OpWatch-Os/OPWRP)
+project.
 
 ---
 
@@ -135,6 +134,6 @@ unreadable without root.
   image structure, USB bringup, and `RecoveryUI::CheckKey` disassembly.
 - [`edl_sw5100_constraints.md`](../edl/edl_sw5100_constraints.md) — EDL, PBL, VIP,
   and unbrick constraints.
-- [`community_findings_nov2026.md`](../reference/community_findings_nov2026.md) — earlier
-  unlocked A.165 field notes.
+- [`community_findings.md`](../reference/community_findings.md) — community
+  field notes and verified/reported matrix.
 - [`firmware_versions.md`](../reference/firmware_versions.md) — A.127 vs A.165 coverage.

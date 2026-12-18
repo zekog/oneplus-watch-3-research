@@ -6,7 +6,7 @@
 [![Android](<https://img.shields.io/badge/OS-Wear_OS_(Android_14_GKI)-brightgreen.svg>)](https://source.android.com)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/F4YK2YhFMc)
 
-A reverse-engineering, firmware-analysis, and hardware/software research repository for the **OnePlus Watch 3 (OPWWE251)** smartwatch — covering the A.127 full OTA corpus, partial A.165 evidence and live telemetry, DTS and kernel modules, BES2610 RTOS/IPC, stock recovery and UI behavior, custom recovery tooling, and EDL/AVB/bootloader constraints.
+A reverse-engineering, firmware-analysis, and hardware/software research repository for the **OnePlus Watch 3 (OPWWE251)** smartwatch — covering the A.127 full OTA corpus, partial A.165 evidence and live telemetry, DTS and kernel modules, BES2610 RTOS/IPC, stock recovery and UI behavior, community findings, and EDL/AVB/bootloader constraints.
 
 ---
 
@@ -31,7 +31,7 @@ build `OPWWE251_11_A.127`**:
 > Consequences:
 >
 > - Main firmware artifacts here (kernel 5.15.170, `system`/`vendor`/`product` images, DTS, kernel modules, RTOS blobs) belong to **A.127**, not to A.165.
-> - A.165 evidence is tracked separately in [`live_telemetry_a165.md`](docs/analysis/recovery/live_telemetry_a165.md), [`stock_recovery_ui_analysis.md`](docs/analysis/recovery/stock_recovery_ui_analysis.md), [`firmware_versions.md`](docs/analysis/reference/firmware_versions.md), and the community findings.
+> - A.165 evidence is tracked separately in [`live_telemetry_a165.md`](docs/analysis/recovery/live_telemetry_a165.md), [`stock_recovery_ui_analysis.md`](docs/analysis/recovery/stock_recovery_ui_analysis.md), [`firmware_versions.md`](docs/analysis/reference/firmware_versions.md), and the [community findings](docs/analysis/reference/community_findings.md).
 > - Findings such as the kernel symbol count, module inventory, and driver audit hold for **A.127** only until re-verified on A.165.
 
 > [!TIP]
@@ -181,7 +181,7 @@ Both packets are generated at flash-time by OPPO's OCSM/WCSM backend and discard
 - **Open questions:** Locked-bootloader acceptance of modified recovery is unproven (a modified image carrying the copied stock AVB footer fails digest verification against the modified ramdisk); recovery `adbd` auth (`ro.adb.secure` / `libadbd_auth.so`) is unverified.
 
 > [!NOTE]
-> Full analysis: [`docs/analysis/recovery/stock_recovery_ui_analysis.md`](docs/analysis/recovery/stock_recovery_ui_analysis.md). Custom menu source/packer: [`tools/opwwe251/recovery-menu/`](tools/opwwe251/recovery-menu/README.md) (not yet flashed).
+> Full analysis: [`docs/analysis/recovery/stock_recovery_ui_analysis.md`](docs/analysis/recovery/stock_recovery_ui_analysis.md). Custom recovery development is maintained separately in [OPWRP](https://github.com/OpWatch-Os/OPWRP).
 
 ---
 
@@ -194,7 +194,7 @@ On a hard-bricked OnePlus Watch 3, Fastboot cannot be reached via hardware butto
 - **EDL Limitations:** Firehose does not support rebooting directly into Fastboot mode; write operations to set reboot cookies are blocked without VIP authentication.
 
 > [!NOTE]
-> See [`docs/analysis/bootloader/fastboot_analysis.md`](docs/analysis/bootloader/fastboot_analysis.md) and the button behavior notes in [`docs/analysis/reference/community_findings_nov2026.md`](docs/analysis/reference/community_findings_nov2026.md).
+> See [`docs/analysis/bootloader/fastboot_analysis.md`](docs/analysis/bootloader/fastboot_analysis.md) and the button behavior notes in [`docs/analysis/reference/community_findings.md`](docs/analysis/reference/community_findings.md).
 
 ---
 
@@ -240,13 +240,14 @@ Reverse engineering of the factory service tool (`OplusFlashTool`) documented th
 
 ---
 
-## 📡 Community Findings (November 2026)
+## 📡 Community Findings
 
 Field notes from an owner of an **unlocked** Watch 3 running **`OPWWE251_11_A.165`**
-(kernel **5.15.185**-android14-11), plus a follow-up on EDL reads. Claims marked
-**✅ verified** were re-checked against this repository's A.127 dump; the rest are
-**community-reported**. Full detail and evidence table:
-[`docs/analysis/reference/community_findings_nov2026.md`](docs/analysis/reference/community_findings_nov2026.md).
+(kernel **5.15.185**-android14-11), a follow-up on EDL reads, and additional
+community reports such as the low-battery MCU fallback observed by `anto426`.
+Claims marked **✅ verified** were re-checked against this repository's A.127 dump;
+the rest are **community-reported**. Full detail and evidence table:
+[`docs/analysis/reference/community_findings.md`](docs/analysis/reference/community_findings.md).
 
 ### Unlock & first boot
 
@@ -290,6 +291,10 @@ The **kernel is 64-bit** (`aarch64`, 137 modules, 6 746 exported symbols ✅) bu
 - **Settings → "Transfer watch" closes instantly?** Run `adb shell settings put global secure_frp_mode 0` (it was stuck at `1`) ✅.
 - A **fresh** setup still needs a phone **with Play services once** (the Google-account handover is not plain data-layer messaging). A full Bluetooth HCI capture of a setup exists.
 - **Tip:** OHealth's **"generate report"** saves a full Android **bugreport** to the phone (`Download/bugreports`) — handy before ADB is enabled.
+
+### Other community reports
+
+- **Low-battery MCU fallback (`anto426`):** even when Android hangs on the OnePlus logo, a low battery can still trigger the coprocessor MCU low-power mode. This is a power-state fallback, not an EDL or unlock path.
 
 ### Open question: can EDL **read** work with VIP on recent firmware?
 
@@ -419,7 +424,6 @@ Biometric sensing runs autonomously on the BES2610:
 5. **[`scripts/analyze_firmware.py`](scripts/analyze_firmware.py):** Indexes low-level firmware binaries and dumps HAL services.
 6. **[`scripts/decompile_kernel_dtb.py`](scripts/decompile_kernel_dtb.py):** Reconstructs kernel symbols and decompiles DTBs to `.dts`.
 7. **[`scripts/sdat2img.py`](scripts/sdat2img.py):** Converts Android sparse image formats to raw filesystem images.
-8. **[`tools/opwwe251/recovery-menu/`](tools/opwwe251/recovery-menu/README.md):** Custom `sn0wmenu9` recovery menu source, Watch 3 profile, image packer/verifier, simulation tests, and flashing helpers (not yet flashed on hardware).
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-18  
 **Target:** OnePlus Watch 3 (`OPWWE251`), stock `recovery.img` and recovery UI libraries  
-**Scope:** Image layout, ramdisk contents, USB bringup, recovery menu key handling, and implications for the custom recovery port.
+**Scope:** Image layout, ramdisk contents, USB bringup, recovery menu key handling, and implications for recovery UI behavior.
 
 ---
 
@@ -121,11 +121,12 @@ library and input mapping.
 
 ---
 
-## 3. Implications for custom recovery and UI work
+## 3. Implications for recovery UI work
 
-- A custom menu cannot rely on pressing the stock button combination to open
-  the AOSP recovery menu. The custom menu service must render its own UI and
-  handle `qpnp_pon` and/or `oplus_crown` events directly.
+- A custom recovery implementation (maintained separately in the
+  [OPWRP](https://github.com/OpWatch-Os/OPWRP) project) cannot rely on pressing
+  the stock button combination to open the AOSP recovery menu. Its menu service
+  must render its own UI and handle `qpnp_pon` and/or `oplus_crown` events directly.
 - The live display is a single `466x466 @ 60.000004 Hz` mode at `320` dpi
   (`319.902 x 319.902` dpi) with `FLAG_ROUND` and all four rounded corners at
   `radius=233`, `center=Point(233, 233)`. UI content must stay inside the
@@ -136,9 +137,9 @@ library and input mapping.
   threshold, and damp recoil/idle noise. Physical CW/CCW versus `+`/`-` still
   needs a final directional check before hardcoding scroll direction.
 - Stock recovery `init.recovery.qcom.rc` configures configfs but does not start
-  USB/ADB automatically, and stock recovery USB does not enumerate. The custom
-  menu's current `sys.usb.config=adb` attempt and `ro.adb.secure` /
-  `libadbd_auth.so` behavior on modified recovery have **not** been verified on
+  USB/ADB automatically, and stock recovery USB does not enumerate. Custom
+  recovery USB/ADB bringup (for example `sys.usb.config=adb`) and
+  `ro.adb.secure` / `libadbd_auth.so` behavior have **not** been verified on
   hardware.
 - Locked-bootloader acceptance of a modified recovery is **unproven**. A
   modified recovery image carrying a copied stock AVB footer fails digest
@@ -152,7 +153,7 @@ library and input mapping.
 
 - [`live_telemetry_a165.md`](live_telemetry_a165.md) — input/display telemetry
   and verified button/crown mapping.
-- [`custom_recovery_port_plan_en.md`](custom_recovery_port_plan_en.md) —
-  current port plan and unresolved risks.
-- [`../../../tools/opwwe251/recovery-menu/`](../../../tools/opwwe251/recovery-menu) —
-  `sn0wmenu9` source, packer, verifier, and flashing helpers.
+- [`../reference/community_findings.md`](../reference/community_findings.md) —
+  community field notes and status matrix.
+- [OPWRP](https://github.com/OpWatch-Os/OPWRP) — separate custom recovery
+  project for this device.

@@ -65,9 +65,3 @@ log.txt
 
 # Generated app decompilation trees (kept locally under extracted_images/decompiled_apps/)
 extracted_images/decompiled_apps/
-
-# Custom recovery build outputs (source is tracked)
-tools/opwwe251/recovery-menu/src/sn0wmenu9
-tools/opwwe251/recovery-menu/src/sn0wmenu9.stripped
-tools/opwwe251/recovery-menu/src/preview9
-tools/opwwe251/recovery-menu/src/*.img

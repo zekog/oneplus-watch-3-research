@@ -107,7 +107,7 @@ points are corroborated by this repository's A.127 artifacts:
 | `boot` = raw kernel, `init_boot` = 8 MB ramdisk, single slot, header v4                  | **Corroborated** — verified on the A.127 images                        |
 | Userspace 32-bit only (`abilist64` empty)                                                | **Corroborated** — verified on A.127 `build.prop`                      |
 
-Full details: [`community_findings_nov2026.md`](community_findings_nov2026.md).
+Full details: [`community_findings.md`](community_findings.md).
 
 The practical takeaway for coverage: an A.165 **kernel** can be reproduced by building
 Google's `android14-5.15-2025-07_r2` with the watch's own `/proc/config.gz`, but a full
