@@ -41,9 +41,9 @@ the menu binary and an initially empty payload list.
   `libadbd_auth.so`) is unverified; `misc`/BCB offsets `0x8000` and `0x9000`
   are not verified for `OPWWE251` (no `*misc*` file in the local EDL backup).
 
-See `docs/analysis/stock_recovery_ui_analysis.md`,
-`docs/analysis/live_telemetry_a165.md`, and
-`docs/analysis/custom_recovery_port_plan_en.md` for the analysis.
+See `docs/analysis/recovery/stock_recovery_ui_analysis.md`,
+`docs/analysis/recovery/live_telemetry_a165.md`, and
+`docs/analysis/recovery/custom_recovery_port_plan_en.md` for the analysis.
 
 ## Build and verify from `src`
 

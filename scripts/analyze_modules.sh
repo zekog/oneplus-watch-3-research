@@ -5,7 +5,7 @@
 set -euo pipefail
 
 MODULE_DIR="${1:-extracted_images/vendor_dlkm_extracted/lib/modules}"
-OUTPUT_CSV="${2:-reports/vendor_dlkm_modules.csv}"
+OUTPUT_CSV="${2:-docs/analysis/artifacts/tables/vendor_dlkm_modules.csv}"
 
 if [[ ! -d "$MODULE_DIR" ]]; then
     echo "[-] Error: Directory '$MODULE_DIR' not found." >&2

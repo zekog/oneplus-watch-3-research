@@ -1,7 +1,7 @@
 #!/bin/bash
 # Safe flash of a OnePlus Watch 3 recovery image from Android (root).
 # Usage: flash_recovery.sh [--check] <image>
-#  - refuses images that would reach the AVB metadata stored after the stock image (see docs/analysis/custom_recovery_port_plan_en.md)
+#  - refuses images that would reach the AVB metadata stored after the stock image (see docs/analysis/recovery/custom_recovery_port_plan_en.md)
 #  - verifies the transfer, the write, and that everything after the image still equals the verified backup
 set -u
 CHECK=0; [ "${1:-}" = "--check" ] && { CHECK=1; shift; }

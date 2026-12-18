@@ -5,7 +5,7 @@
 set -euo pipefail
 
 KERNEL_ELF="${1:-extracted_images/kernel_with_symbols.elf}"
-OUTPUT_TXT="${2:-reports/kernel_driver_check.txt}"
+OUTPUT_TXT="${2:-docs/analysis/artifacts/tables/kernel_driver_check.txt}"
 
 if [[ ! -f "$KERNEL_ELF" ]]; then
     echo "[-] Error: Kernel ELF '$KERNEL_ELF' not found." >&2

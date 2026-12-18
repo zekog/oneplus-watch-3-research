@@ -31,11 +31,11 @@ build `OPWWE251_11_A.127`**:
 > Consequences:
 >
 > - Main firmware artifacts here (kernel 5.15.170, `system`/`vendor`/`product` images, DTS, kernel modules, RTOS blobs) belong to **A.127**, not to A.165.
-> - A.165 evidence is tracked separately in [`live_telemetry_a165.md`](docs/analysis/live_telemetry_a165.md), [`stock_recovery_ui_analysis.md`](docs/analysis/stock_recovery_ui_analysis.md), [`firmware_versions.md`](docs/analysis/firmware_versions.md), and the community findings.
+> - A.165 evidence is tracked separately in [`live_telemetry_a165.md`](docs/analysis/recovery/live_telemetry_a165.md), [`stock_recovery_ui_analysis.md`](docs/analysis/recovery/stock_recovery_ui_analysis.md), [`firmware_versions.md`](docs/analysis/reference/firmware_versions.md), and the community findings.
 > - Findings such as the kernel symbol count, module inventory, and driver audit hold for **A.127** only until re-verified on A.165.
 
 > [!TIP]
-> Exact build fingerprints, artifact-by-artifact coverage, and the incremental-OTA explanation are catalogued in [`docs/analysis/firmware_versions.md`](docs/analysis/firmware_versions.md).
+> Exact build fingerprints, artifact-by-artifact coverage, and the incremental-OTA explanation are catalogued in [`docs/analysis/reference/firmware_versions.md`](docs/analysis/reference/firmware_versions.md).
 
 ---
 
@@ -99,7 +99,7 @@ Comprehensive reverse-engineering of the bootloader, RTOS firmware, and kernel m
 12. **Live Input & Display Mapping (A.165):** `event1` (`qpnp_pon`) carries crown click `KEY_VOLUMEDOWN` and bottom button `KEY_POWER`; `event3` (`oplus_crown`) streams signed `int32_t REL_WHEEL` deltas at ~65 Hz with trailing recoil. The display is a single `466x466 @ 60.000004 Hz`, 320 dpi round panel (`FT2390`, radius 233), so UI must stay inside the inscribed circle.
 
 > [!TIP]
-> Full reports, disassembled routines, and pseudo-code are available in the [`docs/analysis/`](docs/analysis/) directory. See [`docs/analysis/RE_ANALYSIS_INDEX.md`](docs/analysis/RE_ANALYSIS_INDEX.md) for the master index and [`docs/analysis/firmware_versions.md`](docs/analysis/firmware_versions.md) for build/kernel coverage.
+> Full reports, disassembled routines, and pseudo-code are available in the [`docs/analysis/`](docs/analysis/) directory. See [`docs/analysis/RE_ANALYSIS_INDEX.md`](docs/analysis/RE_ANALYSIS_INDEX.md) for the master index and [`docs/analysis/reference/firmware_versions.md`](docs/analysis/reference/firmware_versions.md) for build/kernel coverage.
 
 ---
 
@@ -139,7 +139,7 @@ Software and hardware EDL access has been empirically confirmed:
 - **Exit:** Hold both buttons for ~12 seconds to force a PMIC Stage 2 hardware reboot.
 
 > [!NOTE]
-> See [`docs/analysis/edl_sw5100_constraints.md`](docs/analysis/edl_sw5100_constraints.md) for PBL/testpoint constraints, `fh_mcu.elf` VIP limitations, observed `abl.elf` strings, and low-power fallback behavior.
+> See [`docs/analysis/edl/edl_sw5100_constraints.md`](docs/analysis/edl/edl_sw5100_constraints.md) for PBL/testpoint constraints, `fh_mcu.elf` VIP limitations, observed `abl.elf` strings, and low-power fallback behavior.
 
 ---
 
@@ -167,7 +167,7 @@ Full reverse-engineering of the EDL flashing stream for OPWWE251 revealed the pr
 Both packets are generated at flash-time by OPPO's OCSM/WCSM backend and discarded immediately; neither is stored in any OFP or OTA archive. Their **SHA-256 values are pinned inside the signed digest table** (`digest[4]` and `digest[8]` of `DigestsToSign_24965_all.bin.mbn`), which is why they cannot be forged. They are **not bound to a specific unit** — the sign blob is specific to the **(chip, loader)** pair, so every Watch 3 on the same loader build shares the same blob. Capturing one authorized set therefore unlocks offline EDL for every unit on that loader (but not for a different loader build).
 
 > [!NOTE]
-> See [`docs/analysis/edl_complete_analysis.md`](docs/analysis/edl_complete_analysis.md) for the full protocol analysis and replay pipeline architecture.
+> See [`docs/analysis/edl/edl_complete_analysis.md`](docs/analysis/edl/edl_complete_analysis.md) for the full protocol analysis and replay pipeline architecture.
 
 ---
 
@@ -181,7 +181,7 @@ Both packets are generated at flash-time by OPPO's OCSM/WCSM backend and discard
 - **Open questions:** Locked-bootloader acceptance of modified recovery is unproven (a modified image carrying the copied stock AVB footer fails digest verification against the modified ramdisk); recovery `adbd` auth (`ro.adb.secure` / `libadbd_auth.so`) is unverified.
 
 > [!NOTE]
-> Full analysis: [`docs/analysis/stock_recovery_ui_analysis.md`](docs/analysis/stock_recovery_ui_analysis.md). Custom menu source/packer: [`tools/opwwe251/recovery-menu/`](tools/opwwe251/recovery-menu/README.md) (not yet flashed).
+> Full analysis: [`docs/analysis/recovery/stock_recovery_ui_analysis.md`](docs/analysis/recovery/stock_recovery_ui_analysis.md). Custom menu source/packer: [`tools/opwwe251/recovery-menu/`](tools/opwwe251/recovery-menu/README.md) (not yet flashed).
 
 ---
 
@@ -194,7 +194,7 @@ On a hard-bricked OnePlus Watch 3, Fastboot cannot be reached via hardware butto
 - **EDL Limitations:** Firehose does not support rebooting directly into Fastboot mode; write operations to set reboot cookies are blocked without VIP authentication.
 
 > [!NOTE]
-> See [`docs/analysis/fastboot_analysis.md`](docs/analysis/fastboot_analysis.md) and the button behavior notes in [`docs/analysis/community_findings_nov2026.md`](docs/analysis/community_findings_nov2026.md).
+> See [`docs/analysis/bootloader/fastboot_analysis.md`](docs/analysis/bootloader/fastboot_analysis.md) and the button behavior notes in [`docs/analysis/reference/community_findings_nov2026.md`](docs/analysis/reference/community_findings_nov2026.md).
 
 ---
 
@@ -208,7 +208,7 @@ On a hard-bricked OnePlus Watch 3, Fastboot cannot be reached via hardware butto
 - **BES2610 eFuse:** Secure boot is unblown on the BES2610 coprocessor; however, this is an independent chip and does not affect the Snapdragon application processor.
 
 > [!NOTE]
-> See [`docs/analysis/secure_boot_efuse_analysis.md`](docs/analysis/secure_boot_efuse_analysis.md).
+> See [`docs/analysis/security/secure_boot_efuse_analysis.md`](docs/analysis/security/secure_boot_efuse_analysis.md).
 
 ---
 
@@ -222,7 +222,7 @@ Analysis of the reported Qualcomm Sahara write-what-where vulnerability confirme
 - **PBL Inaccessibility:** Primary Boot Loader code resides in on-chip masked ROM and cannot be inspected statically.
 
 > [!NOTE]
-> See [`docs/analysis/cve_2026_25262_analysis.md`](docs/analysis/cve_2026_25262_analysis.md).
+> See [`docs/analysis/security/cve_2026_25262_analysis.md`](docs/analysis/security/cve_2026_25262_analysis.md).
 
 ---
 
@@ -236,7 +236,7 @@ Reverse engineering of the factory service tool (`OplusFlashTool`) documented th
 - **Signing Flow:** Packet 4 (`execGetSignData`) and Packet 8 (`execWriteCdtData`) are calculated server-side after engineer credentials are authenticated.
 
 > [!NOTE]
-> See [`docs/analysis/oplus_flashtool_analysis.md`](docs/analysis/oplus_flashtool_analysis.md).
+> See [`docs/analysis/oplus_flashtool_analysis.md`](docs/analysis/edl/oplus_flashtool_analysis.md).
 
 ---
 
@@ -246,7 +246,7 @@ Field notes from an owner of an **unlocked** Watch 3 running **`OPWWE251_11_A.16
 (kernel **5.15.185**-android14-11), plus a follow-up on EDL reads. Claims marked
 **✅ verified** were re-checked against this repository's A.127 dump; the rest are
 **community-reported**. Full detail and evidence table:
-[`docs/analysis/community_findings_nov2026.md`](docs/analysis/community_findings_nov2026.md).
+[`docs/analysis/reference/community_findings_nov2026.md`](docs/analysis/reference/community_findings_nov2026.md).
 
 ### Unlock & first boot
 
@@ -279,7 +279,7 @@ The **kernel is 64-bit** (`aarch64`, 137 modules, 6 746 exported symbols ✅) bu
 
 ### Kernel version: dump 5.15.170 vs A.165 5.15.185
 
-- This repository's kernel is **5.15.170** (A.127) ✅; A.165 runs **5.15.185** and is incremental-only (see [`docs/analysis/firmware_versions.md`](docs/analysis/firmware_versions.md)).
+- This repository's kernel is **5.15.170** (A.127) ✅; A.165 runs **5.15.185** and is incremental-only (see [`docs/analysis/reference/firmware_versions.md`](docs/analysis/reference/firmware_versions.md)).
 - The **6 746** exported symbols reported for the stock A.165 kernel match the **6 746 `__ksymtab_` entries** measured here ✅ — the export set is unchanged between builds.
 - A community **5.15.185** build (Google `android14-5.15-2025-07_r2`, watch's own `config.gz`) has all 6 746 symbols and **7 609/7 609** vendor-module checksums matching — **not booted yet** (needs flashing, so it waits for a spare watch).
 
@@ -329,7 +329,7 @@ Verified mapping (`getevent -lt`): crown click -> `qpnp_pon` `KEY_VOLUMEDOWN` (`
 - Brightness `min=0.0`, `max=1.0`, `default=0.35826772`; HDR max/average luminance `500.0`, min `0.0`.
 
 > [!NOTE]
-> Full telemetry, crown burst measurements, and open unknowns: [`docs/analysis/live_telemetry_a165.md`](docs/analysis/live_telemetry_a165.md).
+> Full telemetry, crown burst measurements, and open unknowns: [`docs/analysis/recovery/live_telemetry_a165.md`](docs/analysis/recovery/live_telemetry_a165.md).
 
 ---
 
@@ -383,7 +383,7 @@ Biometric sensing runs autonomously on the BES2610:
 - **Physical Layer:** High-speed SPI interconnect managed by `oplus_comm_master.ko`.
 - **Channels (9 Total):** `dcc_data` (`0x01`), `mcu_factory` (`0x02`), `gps_data` (`0x03`), `std_sns` (`0x04`), `dcc_datah` (`0x07`), `whs` (`0x0b`), `haptic` (`0x0d`), `audiok` (`0x0e`), `audioh` (`0x10`).
 - **Frame Format:** CRC16 (2B) + Sequence (2B) + Type (1B) + Count (1B) + Length (2B) + Payload.
-- **Commands:** 77 unique `MCU_*` commands documented in [`docs/analysis/ipc_protocol/bes2610_findings.md`](docs/analysis/ipc_protocol/bes2610_findings.md).
+- **Commands:** 77 unique `MCU_*` commands documented in [`docs/analysis/subsystems/ipc_protocol/bes2610_findings.md`](docs/analysis/subsystems/ipc_protocol/bes2610_findings.md).
 
 ---
 
@@ -392,7 +392,7 @@ Biometric sensing runs autonomously on the BES2610:
 - **Touchscreen (Dual-Sourced):**
   - FocalTech FTS (`focaltech_fts.ko`, I2C `0x38`) & Zinitix BT541 (`zinitix.ko`, I2C `0x20`). Shared IRQ GPIO TLMM 13, Reset GPIO TLMM 12.
 - **Display & Graphics:**
-  - Chipone ICNA3311 (466x466) & FocalTech FT2390 AMOLED via MIPI DSI Command Mode (`msm_drm.ko`). Live A.165 telemetry reports a single `466x466 @ 60.000004 Hz` mode, 320 dpi, panel `FT2390` (`0x108004`), and `FLAG_ROUND` with corner radius `233`; see [`docs/analysis/live_telemetry_a165.md`](docs/analysis/live_telemetry_a165.md).
+  - Chipone ICNA3311 (466x466) & FocalTech FT2390 AMOLED via MIPI DSI Command Mode (`msm_drm.ko`). Live A.165 telemetry reports a single `466x466 @ 60.000004 Hz` mode, 320 dpi, panel `FT2390` (`0x108004`), and `FLAG_ROUND` with corner radius `233`; see [`docs/analysis/recovery/live_telemetry_a165.md`](docs/analysis/recovery/live_telemetry_a165.md).
 - **Rotary Crown (Encoder):**
   - Mixosense MOT6010 (`0x74`) & PixArt PAT9125 (`0x75`) on IRQ GPIO TLMM 56 (`oplus_crown.ko`). Live A.165 exposes it as `/dev/input/event3` (`oplus_crown`) with `EV_REL REL_WHEEL` signed `int32_t` deltas at ~65 Hz plus trailing recoil; crown click is `KEY_VOLUMEDOWN` (`114`) on `event1` (`qpnp_pon`).
 - **Haptic Motor:**
@@ -415,10 +415,10 @@ Biometric sensing runs autonomously on the BES2610:
 1. **[`scripts/analyze_modules.sh`](scripts/analyze_modules.sh):** Audits and indexes all vendor `.ko` modules into CSV.
 2. **[`scripts/extract_dlkm.sh`](scripts/extract_dlkm.sh):** Automates clean ext4 extraction of `vendor_dlkm.img` via `debugfs`.
 3. **[`scripts/verify_kernel.sh`](scripts/verify_kernel.sh):** Verifies symbols and driver presence in `kernel_with_symbols.elf`.
-4. **[`extract_ota.py`](extract_ota.py):** Unpacks and decompresses `*.new.dat.br` partitions to `.img`.
-5. **[`analyze_firmware.py`](analyze_firmware.py):** Indexes low-level firmware binaries and dumps HAL services.
-6. **[`decompile_kernel_dtb.py`](decompile_kernel_dtb.py):** Reconstructs kernel symbols and decompiles DTBs to `.dts`.
-7. **[`sdat2img.py`](sdat2img.py):** Converts Android sparse image formats to raw filesystem images.
+4. **[`scripts/extract_ota.py`](scripts/extract_ota.py):** Unpacks and decompresses `*.new.dat.br` partitions to `.img`.
+5. **[`scripts/analyze_firmware.py`](scripts/analyze_firmware.py):** Indexes low-level firmware binaries and dumps HAL services.
+6. **[`scripts/decompile_kernel_dtb.py`](scripts/decompile_kernel_dtb.py):** Reconstructs kernel symbols and decompiles DTBs to `.dts`.
+7. **[`scripts/sdat2img.py`](scripts/sdat2img.py):** Converts Android sparse image formats to raw filesystem images.
 8. **[`tools/opwwe251/recovery-menu/`](tools/opwwe251/recovery-menu/README.md):** Custom `sn0wmenu9` recovery menu source, Watch 3 profile, image packer/verifier, simulation tests, and flashing helpers (not yet flashed on hardware).
 
 ---

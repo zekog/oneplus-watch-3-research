@@ -13,31 +13,26 @@ This directory contains the detailed research record. Use
   the tested VIP/configure sequence was rejected before GPT or partition reads.
   The D+/GND EDL cable shortcut is disabled in PBL on SW5100; hardware EDL
   entry requires motherboard testpoints. See
-  [edl_sw5100_constraints.md](edl_sw5100_constraints.md).
+  [edl_sw5100_constraints.md](edl/edl_sw5100_constraints.md).
 - Stock recovery's AOSP "No command" menu is unreachable with the physical
   buttons on OPWWE251: `RecoveryUI::CheckKey` only handles `KEY_UP`,
   `KEY_VOLUMEUP`, and `KEY_POWER`, while the hardware exposes `KEY_VOLUMEDOWN`
   (crown click) and `KEY_POWER` (bottom button). Stock recovery USB also does
-  not enumerate. See [stock_recovery_ui_analysis.md](stock_recovery_ui_analysis.md).
-- The custom recovery image/source exists under
-  `../../tools/opwwe251/recovery-menu/` in the repository root and has **not**
-  been flashed. Locked-bootloader acceptance and recovery `adbd` auth remain
-  unverified.
+  not enumerate. See [stock_recovery_ui_analysis.md](recovery/stock_recovery_ui_analysis.md).
+- The custom recovery source/tooling exists under
+  [`../../tools/opwwe251/recovery-menu/`](../../tools/opwwe251/recovery-menu/)
+  and has **not** been flashed. Locked-bootloader acceptance and recovery
+  `adbd` auth remain unverified.
 
-## Main Report Groups
+## Topic Directories
 
-| Topic                  | Start here                                                                               |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| Stock recovery & UI    | [stock_recovery_ui_analysis.md](stock_recovery_ui_analysis.md)                           |
-| Live A.165 telemetry   | [live_telemetry_a165.md](live_telemetry_a165.md)                                         |
-| Custom recovery port   | [custom_recovery_port_plan_en.md](custom_recovery_port_plan_en.md)                       |
-| EDL / unbrick          | [edl_recovery_feasibility_en.md](edl_recovery_feasibility_en.md)                         |
-| SW5100 EDL constraints | [edl_sw5100_constraints.md](edl_sw5100_constraints.md)                                   |
-| EDL protocol           | [edl_readonly_session_2026-12-09.md](edl_readonly_session_2026-12-09.md)                 |
-| VIP corrections        | [edl_vip_external_post_verification_en.md](edl_vip_external_post_verification_en.md)     |
-| Boot chain             | [xbl_analysis/xbl_findings.md](xbl_analysis/xbl_findings.md)                             |
-| Android bootloader     | [abl_analysis/abl_findings_en.md](abl_analysis/abl_findings_en.md)                       |
-| Hardware               | [hardware_architecture.md](hardware_architecture.md)                                     |
-| MCU and RTOS           | [rtos_analysis/rtos_whs_findings.md](rtos_analysis/rtos_whs_findings.md)                 |
-| Health features        | [health_features/dcc_command_21_findings.md](health_features/dcc_command_21_findings.md) |
-| Security assessments   | [cve_2026_25302_analysis_en.md](cve_2026_25302_analysis_en.md)                           |
+| Directory                  | Start here                                                                                                                                                                                                      |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [recovery/](recovery/)     | [stock_recovery_ui_analysis.md](recovery/stock_recovery_ui_analysis.md), [live_telemetry_a165.md](recovery/live_telemetry_a165.md), [custom_recovery_port_plan_en.md](recovery/custom_recovery_port_plan_en.md) |
+| [edl/](edl/)               | [edl_sw5100_constraints.md](edl/edl_sw5100_constraints.md), [edl_recovery_feasibility_en.md](edl/edl_recovery_feasibility_en.md), [edl_readonly_session_2026-12-09.md](edl/edl_readonly_session_2026-12-09.md)  |
+| [bootloader/](bootloader/) | [xbl_findings.md](bootloader/xbl_analysis/xbl_findings.md), [abl_findings_en.md](bootloader/abl_analysis/abl_findings_en.md), [fastboot_analysis.md](bootloader/fastboot_analysis.md)                           |
+| [security/](security/)     | [cve_2026_25302_analysis_en.md](security/cve_2026_25302_analysis_en.md), [secure_boot_efuse_analysis.md](security/secure_boot_efuse_analysis.md)                                                                |
+| [hardware/](hardware/)     | [hardware_architecture.md](hardware/hardware_architecture.md), [dts_hardware_map.md](hardware/dts_hardware_map.md)                                                                                              |
+| [subsystems/](subsystems/) | IPC protocol, RTOS/MCU, health features, haptics, engineer mode/HAL                                                                                                                                             |
+| [reference/](reference/)   | [firmware_versions.md](reference/firmware_versions.md), [community_findings_nov2026.md](reference/community_findings_nov2026.md), [rtos_analysis.md](reference/rtos_analysis.md)                                |
+| [artifacts/](artifacts/)   | Decompiled C, strings, UEFI extraction, tables, generated reports                                                                                                                                               |
